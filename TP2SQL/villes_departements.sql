@@ -87,6 +87,12 @@ ORDER BY population_2012 DESC;
 
 -- Question 11 : remplacer les tirets par un espace pour les villes commencant par "SAINT-"
 
+
+-- Mise a jour des noms 
+UPDATE villes_france_free
+SET ville_nom = REPLACE(ville_nom, '-', ' ')
+WHERE ville_nom LIKE 'SAINT-%';
+
 SELECT ville_nom FROM villes_france_free WHERE ville_nom LIKE 'SAINT-%';
 
 
