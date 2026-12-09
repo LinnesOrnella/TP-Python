@@ -85,54 +85,54 @@ def creer_base():
 
 
 
-def question1_artistes_alphabetique():
+def q1_artistes_alphabetique():
     with Session(engine) as session:
         requete = select(Artist.name).order_by(Artist.name)
         return session.scalars(requete).all()
 
-def question2_artistes_commencant_par_a():
+def q2_artistes_commencant_par_a():
     with Session(engine) as session:
         requete = select(Artist.name).where(Artist.name.like("A%")).order_by(Artist.name)
         return session.scalars(requete).all()
 
-def question3_morceaux_plus_longs():
+def q3_morceaux_plus_longs():
     with Session(engine) as session:
         minutes = (Track.milliseconds / 60000.0).label("minutes")
         requete = select(Track.name, minutes).order_by(Track.milliseconds.desc()).limit(10)
         return session.execute(requete).all()
 
-def question4_morceaux_par_genre():
+def q4_morceaux_par_genre():
     with Session(engine) as session:
         nb = func.count(Track.track_id).label("nb")
         requete = (select(Genre.name, nb).join(Track, Track.genre_id == Genre.genre_id)
                    .group_by(Genre.genre_id).order_by(nb.desc()))
         return session.execute(requete).all()
 
-def question5_duree_moyenne():
+def q5_duree_moyenne():
     with Session(engine) as session:
         return session.scalar(select(func.avg(Track.milliseconds) / 60000.0))
 
-def question6_albums_queen():
+def q6_albums_queen():
     with Session(engine) as session:
         requete = (select(Album.title).join(Artist, Album.artist_id == Artist.artist_id)
                    .where(Artist.name == "Queen"))
         return session.scalars(requete).all()
 
-def question7_artistes_plus_albums():
+def q7_artistes_plus_albums():
     with Session(engine) as session:
         nb = func.count(Album.album_id).label("nb")
         requete = (select(Artist.name, nb).join(Album, Album.artist_id == Artist.artist_id)
                    .group_by(Artist.artist_id).order_by(nb.desc()).limit(10))
         return session.execute(requete).all()
 
-def question8_albums_plus_longs():
+def q8_albums_plus_longs():
     with Session(engine) as session:
         duree = (func.sum(Track.milliseconds) / 60000.0).label("minutes")
         requete = (select(Album.title, duree).join(Track, Track.album_id == Album.album_id)
                    .group_by(Album.album_id).order_by(duree.desc()).limit(5))
         return session.execute(requete).all()
 
-def question9_nb_morceaux_iron_maiden():
+def q9_nb_morceaux_iron_maiden():
     with Session(engine) as session:
         requete = (select(func.count(Track.track_id))
                    .join(Album, Track.album_id == Album.album_id)
@@ -140,7 +140,7 @@ def question9_nb_morceaux_iron_maiden():
                    .where(Artist.name == "Iron Maiden"))
         return session.scalar(requete)
 
-def question10_morceaux_brazilian_music():
+def q10_morceaux_brazilian_music():
     with Session(engine) as session:
         requete = (select(Track.name)
                    .join(PlaylistTrack, PlaylistTrack.track_id == Track.track_id)
@@ -148,7 +148,7 @@ def question10_morceaux_brazilian_music():
                    .where(Playlist.name == "Brazilian Music"))
         return session.scalars(requete).all()
 
-def question11_genres_plus_rentables():
+def q11_genres_plus_rentables():
     with Session(engine) as session:
         revenu = func.sum(InvoiceLine.unit_price * InvoiceLine.quantity).label("revenu")
         requete = (select(Genre.name, revenu)
@@ -157,7 +157,7 @@ def question11_genres_plus_rentables():
                    .group_by(Genre.genre_id).order_by(revenu.desc()).limit(5))
         return session.execute(requete).all()
 
-def question12_artistes_plus_rentables():
+def q12_artistes_plus_rentables():
     with Session(engine) as session:
         revenu = func.sum(InvoiceLine.unit_price * InvoiceLine.quantity).label("revenu")
         requete = (select(Artist.name, revenu)
@@ -182,15 +182,15 @@ def afficher(titre, resultat):
 
 if __name__ == "__main__":
     creer_base()
-    afficher("1. Artistes par ordre alphabétique", question1_artistes_alphabetique())
-    afficher("2. Artistes commençant par A", question2_artistes_commencant_par_a())
-    afficher("3. Les 10 morceaux les plus longs (minutes)", question3_morceaux_plus_longs())
-    afficher("4. Nombre de morceaux par genre", question4_morceaux_par_genre())
-    afficher("5. Durée moyenne d'un morceau (minutes)", question5_duree_moyenne())
-    afficher("6. Albums de Queen", question6_albums_queen())
-    afficher("7. Les 10 artistes avec le plus d'albums", question7_artistes_plus_albums())
-    afficher("8. Les 5 albums les plus longs (minutes)", question8_albums_plus_longs())
-    afficher("9. Nombre de morceaux d'Iron Maiden", question9_nb_morceaux_iron_maiden())
-    afficher("10. Morceaux de la playlist Brazilian Music", question10_morceaux_brazilian_music())
-    afficher("11. Les 5 genres qui rapportent le plus", question11_genres_plus_rentables())
-    afficher("12. Les 5 artistes qui rapportent le plus", question12_artistes_plus_rentables())
+    afficher("1. Artistes par ordre alphabétique", q1_artistes_alphabetique())
+    afficher("2. Artistes commençant par A", q2_artistes_commencant_par_a())
+    afficher("3. Les 10 morceaux les plus longs (minutes)", q3_morceaux_plus_longs())
+    afficher("4. Nombre de morceaux par genre", q4_morceaux_par_genre())
+    afficher("5. Durée moyenne d'un morceau (minutes)", q5_duree_moyenne())
+    afficher("6. Albums de Queen", q6_albums_queen())
+    afficher("7. Les 10 artistes avec le plus d'albums", q7_artistes_plus_albums())
+    afficher("8. Les 5 albums les plus longs (minutes)", q8_albums_plus_longs())
+    afficher("9. Nombre de morceaux d'Iron Maiden", q9_nb_morceaux_iron_maiden())
+    afficher("10. Morceaux de la playlist Brazilian Music", q10_morceaux_brazilian_music())
+    afficher("11. Les 5 genres qui rapportent le plus", q11_genres_plus_rentables())
+    afficher("12. Les 5 artistes qui rapportent le plus", q12_artistes_plus_rentables())
