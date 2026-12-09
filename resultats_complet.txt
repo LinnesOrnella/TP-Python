@@ -1,0 +1,163 @@
+Données utilisées : data_complet
+Chargement des données :
+  code.csv : 21468 lignes
+  enterprise.csv : 1975304 lignes
+  establishment.csv : 1713138 lignes
+  denomination.csv : 3394355 lignes
+  address.csv : 2920877 lignes
+  contact.csv : 721258 lignes
+  activity.csv : 34070027 lignes
+
+Vérification des relations :
+  Établissements sans entreprise : 0
+  Lignes orphelines dans denomination : 275
+  Lignes orphelines dans address : 7327
+  Lignes orphelines dans contact : 0
+  Lignes orphelines dans activity : 0
+  Entreprises avec une dénomination : 1975304 / 1975304 (100 %)
+  Entreprises avec une adresse : 1200412 / 1975304 (61 %)
+  Entreprises avec un contact : 232152 / 1975304 (12 %)
+  Entreprises avec une activité : 1283281 / 1975304 (65 %)
+  Entreprises avec au moins un établissement : 1548552 / 1975304 (78 %)
+
+1. Sièges à Bruxelles (dénomination officielle FR)
+  (41690 résultats)
+  - 0200.882.050 | None
+  - 0202.962.701 | VIVAQUA
+  - 0203.071.973 | BRULABO
+  - 0203.201.340 | Banque Nationale  de Belgique
+  - 0203.211.040 | Holding Communal - Gemeentelijke Holding - Gemeindliche Holding
+  - 0203.286.759 | Ducroire
+  - 0203.375.049 | None
+  - 0206.048.091 | None
+  - 0206.492.907 | None
+  - 0206.694.528 | None
+  - 0206.732.338 | Bureau permanent des Oeuvres nationales des Victimes de Guerre
+  - 0206.732.437 | Caisse Auxiliaire d'Assurance Maladie-Invalidité
+  - 0206.732.932 | Office National des Vacances Annuelles
+  - 0206.733.130 | Conseil central de l'Économie
+  - 0206.733.229 | Conseil National du Travail
+  ...
+
+2. Actives, plus de 100 ans, sans téléphone
+  (8582 résultats)
+  - 0862.932.685 | 1618-09-28
+  - 0500.044.797 | 1800-01-01
+  - 0500.214.152 | 1800-01-01
+  - 0500.219.496 | 1800-01-01
+  - 0500.252.358 | 1800-01-01
+  - 0500.272.253 | 1800-01-01
+  - 0500.275.421 | 1800-01-01
+  - 0500.291.752 | 1800-01-01
+  - 0500.298.977 | 1800-01-01
+  - 0500.299.472 | 1800-01-01
+  - 0500.306.303 | 1800-01-01
+  - 0500.312.241 | 1800-01-01
+  - 0500.316.793 | 1800-01-01
+  - 0500.325.505 | 1800-01-01
+  - 0500.330.651 | 1800-01-01
+  ...
+
+3. Les 10 entreprises avec le plus d'établissements
+  (10 résultats)
+  - 0214.596.464 | 1052
+  - 0316.380.841 | 461
+  - 0316.381.138 | 435
+  - 0207.373.429 | 392
+  - 0406.729.809 | 387
+  - 0462.920.226 | 352
+  - 0440.691.388 | 344
+  - 0869.763.267 | 334
+  - 0446.891.668 | 330
+  - 0716.663.615 | 327
+
+4. Entreprises actives par forme juridique
+  (100 résultats)
+  - Société à responsabilité limitée | 545965
+  - Association sans but lucratif | 141269
+  - Association des copropriétaires | 113536
+  - Société anonyme | 77823
+  - Entité étrangère | 71220
+  - Société privée à responsabilité limitée | 69709
+  - Société en commandite | 54117
+  - Société ou association sans personnalité juridique | 28242
+  - Société en nom collectif | 24632
+  - Société en commandite simple | 14141
+  - Entité étrangère sans établissement belge avec représentant responsable TVA | 12065
+  - Unité TVA | 8445
+  - Société coopérative (ancien statut) | 6982
+  - Etablissement public | 4596
+  - Entité étrangère avec un bien immobilier en Belgique (avec personnalité juridique) | 3858
+  - Société coopérative à responsabilité limitée | 3467
+  - Association internationale sans but lucratif | 2558
+  - Société coopérative à responsabilité illimitée | 2521
+  - Fondation privée | 2437
+  - Société coopérative | 1824
+  - Mutualité / Société Mutualiste / Union nationale de mutualités | 1677
+  - Union professionnelle | 1267
+  - Forme légale inconnue (ONSS) | 895
+  - Fondation d'utilité publique | 780
+  - Organisation scientifique internationale de droit belge | 769
+  - Centre public d'action sociale | 567
+  - Ville / commune | 566
+  - Organisme public étranger ou international | 369
+  - Polder / wateringue | 331
+  - Société agricole | 321
+  - Régie communale autonome | 301
+  - Autre forme légale | 284
+  - Groupement européen d'intérêt économique | 268
+  - Société en commandite par actions | 267
+  - Autre forme de droit privé avec personnalité juridique | 246
+  - Société étrangère sans établissement belge cotée en bourse | 199
+  - Zone de police locale | 182
+  - Etablissement d'utilité publique | 171
+  - Groupement d'intérêt économique | 128
+  - Association de CPAS | 122
+  - Organisme de financement de pensions | 121
+  - Organismes immatriculés pour l'O.N.P. | 119
+  - Association de projet | 78
+  - Société à responsabilité limitée de droit public | 75
+  - Société coopérative à responsabilité limitée à finalité sociale | 75
+  - Société anonyme de droit public | 73
+  - Association d'assurances mutuelles / Caisse commune d'assurances de droit privé | 58
+  - Association chargée de mission (Région flamande) | 53
+  - Autre service fédéral | 48
+  - Autorité de la Région flamande et de la Communauté flamande | 44
+  ...
+
+5. Code NACE 2025 « Restauration à service complet » : 56111
+
+5. Restaurants à service complet (activité principale)
+  (20144 résultats)
+  - 0212.181.362 | Openbaar Centrum voor Maatschappelijk Welzijn van Wemmel
+  - 0367.301.386 | SGS Centres Communautaires
+  - 0400.170.530 | IMMO - RENARDEAU
+  - 0400.405.508 | JM & CO
+  - 0400.626.430 | BARBIZON
+  - 0400.657.609 | Restaurant Tissens
+  - 0400.719.965 | La Chaumière
+  - 0400.749.857 | Sofibo
+  - 0400.951.181 | KATSENBERG
+  - 0401.174.776 | Fortunati
+  - 0401.214.665 | FONDS CHATEAU DE BELOEIL
+  - 0401.351.851 | EDJUGO
+  - 0401.501.608 | Société d'Exploitation de restaurants
+  - 0401.523.679 | LA MAISON DES CHEMINOTS ET P.T.T.
+  - 0401.557.531 | CELADON
+  ...
+
+6. Plan d'exécution de la requête 5
+  AVANT l'index :
+    SCAN activity
+    SEARCH enterprise USING COVERING INDEX sqlite_autoindex_enterprise_1 (enterprise_number=?)
+    CORRELATED SCALAR SUBQUERY 1
+    SEARCH denomination USING INDEX ix_denomination_entity_number (entity_number=?)
+    USE TEMP B-TREE FOR DISTINCT
+    USE TEMP B-TREE FOR ORDER BY
+  APRÈS l'index :
+    SEARCH activity USING INDEX ix_activity_nace_code (nace_code=?)
+    SEARCH enterprise USING COVERING INDEX sqlite_autoindex_enterprise_1 (enterprise_number=?)
+    CORRELATED SCALAR SUBQUERY 1
+    SEARCH denomination USING INDEX ix_denomination_entity_number (entity_number=?)
+    USE TEMP B-TREE FOR DISTINCT
+    USE TEMP B-TREE FOR ORDER BY
